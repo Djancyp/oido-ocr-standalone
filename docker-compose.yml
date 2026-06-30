@@ -1,0 +1,20 @@
+services:
+  oido-ocr:
+    build:
+      context: ./oido-ocr
+      dockerfile: Dockerfile
+    image: oido-ocr-standalone:latest
+    container_name: oido-ocr-standalone
+    restart: unless-stopped
+    environment:
+      ADDR: ":8080"
+      KRONK_BASE_PATH: /app/data
+      KRONK_MODEL: ${OCR_MODEL:-}
+      KRONK_PROJ: ${OCR_PROJ:-}
+    ports:
+      - "${OCR_PORT:-8080}:8080"
+    volumes:
+      - oido_ocr_data:/app/data
+
+volumes:
+  oido_ocr_data:

@@ -1,0 +1,6 @@
+# compiled server binary (module is named "ocr-test", so `go build` outputs ./ocr-test)
+/ocr-test
+# air hot-reload build output
+/build/
+# runtime model/lib cache
+/data/

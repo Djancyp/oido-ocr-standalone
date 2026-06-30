@@ -1,0 +1,5 @@
+ocr-test
+build/
+data/
+.claude/
+*_test.go
